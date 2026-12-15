@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dzxbk | Links</title>
+    
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        /* Общие стили и системный шрифт */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* Палитра — меняется здесь */
+        :root {
+            --page-bg: #0d0e12;
+            --page-glow: #1a1c26;
+
+            --frame-bg: #15161d;
+            --frame-edge: #191a24;
+            --frame-opacity: 0.95;
+            --frame-radius: 20px;
+            --frame-shadow: 0 4px 10px rgba(0, 0, 0, 0.08),
+                            0 14px 56px rgba(0, 0, 0, 0.10);
+            --frame-outline: 0 0 0 2px var(--frame-edge);
+            --avatar-shadow: 0 1px 3px rgba(0, 0, 0, 0.16),
+                             0 3px 8px rgba(0, 0, 0, 0.12);
+
+            --btn-bg: #1e202a;
+            --btn-bg-hover: #252833;
+            --btn-border: #2a2d38;
+            --btn-border-hover: #3b3f4e;
+            --btn-accent: #2dd4bf;
+
+            --ink: #ffffff;
+            --ink-muted: #9ca3af;
+        }
+
+        html {
+            background-color: var(--page-bg);
+        }
+
+        body {
+            background-color: transparent;
+            color: var(--ink);
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Фон: свечение + дизеринг. Один фиксированный слой, растеризуется один раз. */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background-color: var(--page-bg);
+            background-image:
+                url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAQAAABuBnYAAAAAPElEQVR42gXBgRECQAwCsMCf+y+sxSSrmSrmivg4J37UPEMdkvGcCCYVxVNnLntm4PlqTVBxPhSH83D2B3iZGxhzlSAXAAAAAElFTkSuQmCC"),
+                radial-gradient(ellipse 1200px 620px at 50% -12%, var(--page-glow) 0%, var(--page-bg) 62%);
+            background-repeat: repeat, no-repeat;
+            background-position: 0 0, 50% 0;
+            background-size: 8px 8px, 100% 780px;
+            image-rendering: pixelated;
+        }
+
+        /* Каркас страницы */
+        .frame {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+            min-height: 100vh;
+            padding: 40px 16px;
+        }
+
+        /* Главная рамка: фон и скругление живут на ::before */
+        .frame-inner {
+            position: relative;
+            width: 600px;
+            max-width: 100%;
+            min-width: 0;
+            padding: 24px 0;
+            overflow: hidden;
+            border-radius: var(--frame-radius);
+            box-shadow: var(--frame-outline), var(--frame-shadow);
+        }
+        .frame-inner::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: var(--frame-bg);
+            border-radius: var(--frame-radius);
+            opacity: var(--frame-opacity);
+            z-index: 0;
+        }
+
+        .frame-body {
+            position: relative;
+            z-index: 1;
+            padding: 0 32px;
+            text-align: center;
+        }
+
+        /* Мобильная версия: две отдельные рамки */
+        .cards {
+            display: contents;
+        }
+
+        /* Десктоп: обе части сливаются в одну рамку + АНИМАЦИЯ ПОЯВЛЕНИЯ */
+        @media (min-width: 521px) {
+            .cards {
+                display: flex;
+                flex-direction: column;
+                width: 600px;
+                max-width: 100%;
+                border-radius: var(--frame-radius);
+                box-shadow: var(--frame-outline), var(--frame-shadow);
+
+                /* Плавное появление и лёгкий подъём */
+                opacity: 0;
+                transform: translateY(12px);
+                animation: revealFrame 0.7s cubic-bezier(0.2, 0.9, 0.25, 1) 0.1s forwards;
+            }
+
+            @keyframes revealFrame {
+                0% {
+                    opacity: 0;
+                    transform: translateY(12px) scale(0.995);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
+            }
+
+            .cards > .frame-inner {
+                width: 100%;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .cards > .frame-inner::before {
+                border-radius: 0;
+            }
+            .cards > .frame-inner.card-profile {
+                padding-bottom: 8px;
+            }
+            .cards > .frame-inner.card-profile::before {
+                border-radius: var(--frame-radius) var(--frame-radius) 0 0;
+            }
+            .cards > .frame-inner:last-child::before {
+                border-radius: 0 0 var(--frame-radius) var(--frame-radius);
+            }
+        }
+
+        /* Профиль (Десктоп) */
+        .profile {
+            margin-bottom: 0;
+        }
+        .avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--btn-border);
+            box-shadow: var(--avatar-shadow);
+            margin-bottom: 16px;
+        }
+        .username-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--ink-muted);
+            margin-bottom: 2px;
+        }
+        .username-main {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: 0.05em;
+        }
+        .bio {
+            font-size: 14px;
+            color: var(--ink-muted);
+            line-height: 1.5;
+        }
+
+        /* Адаптив профиля для мобильных */
+        @media (max-width: 520px) {
+            .frame {
+                gap: 12px;
+                padding: 16px;
+            }
+            .frame-inner {
+                padding: 8px 0;
+            }
+            .frame-body {
+                padding: 0 16px;
+            }
+            .frame-inner .frame-body > .section-title:first-child {
+                margin-top: 4px;
+            }
+            .frame .links-grid-4 .link-btn-text-wrapper {
+                display: none;
+            }
+            .frame .links-grid-4 .link-btn-img {
+                margin-right: 0;
+            }
+            .frame .links-grid-4 .link-btn {
+                justify-content: center;
+                padding: 14px 0;
+            }
+            .profile {
+                display: flex;
+                align-items: center;
+                text-align: left;
+                gap: 20px;
+                margin-bottom: 0;
+            }
+            .avatar {
+                margin-bottom: 0;
+                margin-left: 0;
+                width: 84px;
+                height: 84px;
+                flex-shrink: 0;
+            }
+            .username-main {
+                font-size: 21px;
+                margin-bottom: 4px;
+            }
+            .bio {
+                font-size: 13px;
+            }
+        }
+
+        /* Стили текстовых разделителей секций */
+        .section-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #4b5563; 
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-top: 24px;
+            margin-bottom: 12px;
+            text-align: center;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: color 0.3s ease;
+        }
+        .frame-body > .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* Списки кнопок */
+        .links-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Двухколоночная сетка */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        /* Компактный режим: 4 кнопки в ряд */
+        .links-grid-4 {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .links-grid-4 .link-btn {
+            padding: 14px 6px 14px 16px;
+        }
+        .links-grid-4 .link-btn-img {
+            margin-right: 10px;
+        }
+        .links-grid-4 .link-btn-text {
+            text-align: left;
+        }
+
+        /* Кнопка-ссылка */
+        .link-btn {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(180deg, #21242f 0%, #191b24 100%);
+            border: 1px solid var(--btn-border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            color: var(--ink);
+            text-decoration: none;
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            isolation: isolate;
+            /* стартовое "нулевое" состояние теней — чтобы ховер плавно нарастал */
+            box-shadow: 0 0 0 0 rgba(45, 212, 191, 0),
+                        inset 0 0 0 0 rgba(45, 212, 191, 0);
+            transition: border-color 0.45s ease,
+                        box-shadow 0.55s ease,
+                        transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        /* Тонкая акцентная линия, раскрывающаяся сверху при наведении */
+        .link-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            transform: translateX(-50%);
+            background: linear-gradient(90deg, transparent, var(--btn-accent), transparent);
+            opacity: 0;
+            transition: width 0.45s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        /* Иконки */
+        .link-btn-img {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            object-fit: contain;
+            margin-right: 20px;
+            flex-shrink: 0;
+            filter: invert(1);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.4),
+                        opacity 0.4s ease;
+        }
+
+        /* ОБЕРТКА ДЛЯ АНИМАЦИИ ТЕКСТА */
+        .link-btn-text-wrapper {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 22px;
+            flex-grow: 1;
+            min-width: 0;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Элементы текста внутри обертки */
+        .link-btn-text {
+            display: block;
+            font-size: 15px;
+            font-weight: 600;
+            text-align: left;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+            height: 22px;
+            line-height: 22px;
+            flex-shrink: 0; /* ФИКС: Запрещает флексбоксу сжимать скрытый текст */
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Стилизация скрытого (второго) текста — акцентный цвет при смене */
+        .link-btn-text.secondary {
+            color: var(--btn-accent);
+        }
+
+        /* Стрелочка */
+        .link-btn-arrow {
+            margin-left: auto;
+            width: 16px;
+            height: 16px;
+            object-fit: contain;
+            filter: invert(1);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+                        opacity 0.4s ease;
+        }
+
+        /* ЭФФЕКТЫ ХОВЕРА — яркость плавно нарастает от нуля */
+        .link-btn:hover {
+            border-color: rgba(45, 212, 191, 0.45);
+            box-shadow: 0 8px 24px -8px rgba(45, 212, 191, 0.25),
+                        inset 0 0 22px -8px rgba(45, 212, 191, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .link-btn:hover::before {
+            width: 72%;
+            opacity: 1;
+        }
+
+        /* Смещение текста вверх на свою высоту (22px) при наведении */
+        .link-btn:hover .link-btn-text {
+            transform: translateY(-22px);
+            transition-delay: 0.12s;
+        }
+
+        .link-btn:hover .link-btn-img {
+            transform: scale(1.12) rotate(-6deg);
+            opacity: 0.9;
+        }
+
+        .link-btn:hover .link-btn-arrow {
+            transform: translateX(4px);
+            opacity: 0.55;
+        }
+
+        .link-btn:active {
+            transform: translateY(0) scale(0.99);
+            transition-duration: 0.08s;
+        }
+
+        .link-btn:focus-visible {
+            border-color: var(--btn-accent);
+            box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35);
+        }
+
+        /* Каскадное появление кнопок при загрузке */
+        @media (min-width: 521px) {
+            .link-btn {
+                animation: btnIn 0.55s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+            }
+            .links-group .link-btn:nth-child(1),
+            .links-grid .link-btn:nth-child(1) { animation-delay: 0.30s; }
+            .links-group .link-btn:nth-child(2),
+            .links-grid .link-btn:nth-child(2) { animation-delay: 0.38s; }
+            .links-group .link-btn:nth-child(3),
+            .links-grid .link-btn:nth-child(3) { animation-delay: 0.46s; }
+            .links-group .link-btn:nth-child(4),
+            .links-grid .link-btn:nth-child(4) { animation-delay: 0.54s; }
+        }
+        @keyframes btnIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .link-btn,
+            .link-btn::before {
+                animation: none;
+                transition: none;
+            }
+        }
+
+        /* ===== СНЕГ (под главной рамкой, только декабрь–февраль) ===== */
+        .snow {
+            position: fixed;
+            inset: 0;
+            z-index: 0;              /* ниже .frame (z-index: 1) */
+            pointer-events: none;
+        }
+        .snow--off {
+            display: none;
+        }
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-family: Arial, sans-serif;
+            line-height: 1;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,0) 70%);
+            opacity: 0.85;
+            animation-name: snowFall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            will-change: transform;
+        }
+        @keyframes snowFall {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translate3d(var(--drift, 20px), 110vh, 0) rotate(360deg);
+                opacity: 0.9;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Снег -->
+    <div class="snow" id="snow" aria-hidden="true"></div>
+
+    <div class="frame">
+      <div class="cards">
+      <div class="frame-inner card-profile">
+        <div class="frame-body">
+
+        <div class="profile">
+            <img class="avatar" src="avatar.jpg" alt="dzxbk">
+            <div class="profile-text">
+                <div class="username-name">Dmitry Bykov</div>
+                <h1 class="username-main">DZXBK</h1>
+                <p class="bio">3D Props & Character Artist</p>
+            </div>
+        </div>
+
+        </div>
+      </div>
+
+      <div class="frame-inner">
+        <div class="frame-body">
+
+        <div class="section-title">• How to contact me •</div>
+        <div class="links-group">
+            <a href="mailto:dzxbk.mail@gmail.com" class="link-btn" id="email-btn">
+                <img class="link-btn-img" src="btn-email.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Contact Email</span>
+                    <span class="link-btn-text secondary">dzxbk.mail@gmail.com</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+
+            <a href="https://t.me/dzxbk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-tg.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Telegram</span>
+                    <span class="link-btn-text secondary">@dzxbk</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+        </div>
+
+        <div class="section-title">• Portfolio •</div>
+        <div class="links-group">
+            <a href="https://dzxbk.artstation.com/resume" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-resume.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Resume</span>
+                    <span class="link-btn-text secondary">dzxbk.artstation.com/resume</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+
+            <a href="https://artstation.com/dzxbk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-art.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">ArtStation</span>
+                    <span class="link-btn-text secondary">artstation.com/dzxbk</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+
+            <a href="https://youtube.com/@dzxbk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-yt.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">YouTube</span>
+                    <span class="link-btn-text secondary">@dzxbk</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+
+            <a href="https://twitch.tv/dzxbk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-twitch.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Twitch</span>
+                    <span class="link-btn-text secondary">twitch.tv/dzxbk</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+        </div>
+
+        <div class="section-title">• Freelance •</div>
+        <div class="links-group">
+            <a href="https://fiverr.com/poly_counter" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-fiverr.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Fiverr</span>
+                    <span class="link-btn-text secondary">fiverr.com/poly_counter</span>
+                </div>
+                <img class="link-btn-arrow" src="arrow.svg" alt="">
+            </a>
+        </div>
+
+        <div class="section-title">• Marketplaces •</div>
+        <div class="links-grid">
+            <a href="https://dzxbk.gumroad.com/" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-gumroad.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Gumroad</span>
+                    <span class="link-btn-text secondary">dzxbk.gumroad.com</span>
+                </div>
+               
+            </a>
+
+            <a href="https://www.fab.com/sellers/DZXBK" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-fab.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Fab</span>
+                    <span class="link-btn-text secondary">DZXBK</span>
+                </div>
+            </a>
+
+            
+
+            <a href="https://www.turbosquid.com/Search/Artists/Dmitrii-Bykov" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-turbosquid.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">TurboSquid</span>
+                    <span class="link-btn-text secondary">Dmitrii-Bykov</span>
+                </div>
+                
+            </a>
+        </div>
+
+        <div class="section-title">• Other Socials •</div>
+        <div class="links-grid links-grid-4">
+            <a href="https://t.me/dzxbk_art" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-tg.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Channel</span>
+                    <span class="link-btn-text secondary">@dzxbk_art</span>
+                </div>
+            </a>
+
+            <a href="https://x.com/dzx_bk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-x.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Twitter</span>
+                    <span class="link-btn-text secondary">@dzx_bk</span>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/dzx_bk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-instagram.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Instagram</span>
+                    <span class="link-btn-text secondary">@dzx_bk</span>
+                </div>
+            </a>
+
+            <a href="https://sketchfab.com/dzxbk" class="link-btn" target="_blank" rel="noopener">
+                <img class="link-btn-img" src="btn-sketchfab.svg" alt="">
+                <div class="link-btn-text-wrapper">
+                    <span class="link-btn-text primary">Sketchfab</span>
+                    <span class="link-btn-text secondary">sketchfab.com/dzxbk</span>
+                </div>
+            </a>
+        </div>
+
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <script>
+        let mouseX = null;
+        let mouseY = null;
+        
+        const isPC = window.matchMedia('(pointer: fine)').matches;
+
+        function updateSectionHighlights() {
+            const titles = document.querySelectorAll('.section-title');
+            const viewportCenterX = window.innerWidth / 2;
+            const viewportCenterY = window.innerHeight / 2;
+            
+            titles.forEach(title => {
+                const nextElem = title.nextElementSibling;
+                if (!nextElem) return;
+                
+                const titleRect = title.getBoundingClientRect();
+                const nextRect = nextElem.getBoundingClientRect();
+                
+                const sectionTop = titleRect.top;
+                const sectionBottom = nextRect.bottom;
+                const sectionLeft = nextRect.left;
+                const sectionRight = nextRect.right;
+                
+                const currentX = (isPC && mouseX !== null) ? mouseX : viewportCenterX;
+                const currentY = (isPC && mouseY !== null) ? mouseY : viewportCenterY;
+                
+                let distanceY = 0;
+                if (currentY < sectionTop) {
+                    distanceY = sectionTop - currentY;
+                } else if (currentY > sectionBottom) {
+                    distanceY = currentY - sectionBottom;
+                }
+                
+                const maxDistanceY = 100;
+                let ratioY = 1 - (distanceY / maxDistanceY);
+                if (ratioY < 0) ratioY = 0;
+                if (ratioY > 1) ratioY = 1;
+
+                let distanceX = 0;
+                if (currentX < sectionLeft) {
+                    distanceX = sectionLeft - currentX;
+                } else if (currentX > sectionRight) {
+                    distanceX = currentX - sectionRight;
+                }
+                
+                const maxDistanceX = 350;
+                let ratioX = 1 - (distanceX / maxDistanceX);
+                if (ratioX < 0) ratioX = 0;
+                if (ratioX > 1) ratioX = 1;
+
+                const ratio = ratioX * ratioY;
+                
+                const maxR = 120;
+                const maxG = 128;
+                const maxB = 138;
+
+                const r = Math.round(75 + (maxR - 75) * ratio);
+                const g = Math.round(85 + (maxG - 85) * ratio);
+                const b = Math.round(99 + (maxB - 99) * ratio);
+                
+                title.style.color = `rgb(${r}, ${g}, ${b})`;
+            });
+        }
+
+        if (isPC) {
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                updateSectionHighlights();
+            });
+        }
+
+        window.addEventListener('scroll', updateSectionHighlights);
+        window.addEventListener('resize', updateSectionHighlights);
+        document.addEventListener('DOMContentLoaded', updateSectionHighlights);
+        
+        updateSectionHighlights();
+    </script>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('email-btn');
+            const label = btn && btn.querySelector('.link-btn-text.secondary');
+            if (!btn || !label) return;
+
+            const EMAIL = 'dzxbk.mail@gmail.com';
+            const original = label.textContent;
+            let timer = null;
+
+            function flash(text) {
+                label.textContent = text;
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                    label.textContent = original;
+                }, 1600);
+            }
+
+            function legacyCopy() {
+                const ta = document.createElement('textarea');
+                ta.value = EMAIL;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-1000px';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, ta.value.length);
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+
+            function copy() {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(EMAIL).then(
+                        function () { flash('Copied'); },
+                        function () { legacyCopy(); flash('Copied'); }
+                    );
+                } else {
+                    legacyCopy();
+                    flash('Copied');
+                }
+            }
+
+            btn.addEventListener('click', function (e) {
+                const isDesktop = window.matchMedia('(min-width: 521px)').matches;
+                if (isDesktop) e.preventDefault();
+                copy();
+            });
+        })();
+    </script>
+
+    <!-- ===== СНЕГ (только декабрь–февраль) ===== -->
+    <script>
+        (function () {
+            const container = document.getElementById('snow');
+            if (!container) return;
+
+            // Месяцы: 11 = декабрь, 0 = январь, 1 = февраль
+            const month = new Date().getMonth();
+            const isWinter = (month === 11 || month === 0 || month === 1);
+
+            if (!isWinter) {
+                container.classList.add('snow--off');
+                return;
+            }
+
+            const COUNT = window.innerWidth < 521 ? 30 : 55;
+            const frag = document.createDocumentFragment();
+
+            for (let i = 0; i < COUNT; i++) {
+                const flake = document.createElement('span');
+                flake.className = 'snowflake';
+
+                const size = Math.random() * 4 + 2; // 2–6 px
+                const left = Math.random() * 100;
+                const duration = Math.random() * 6 + 6; // 6–12 s
+                const delay = Math.random() * -12; // уже "в полёте"
+                const drift = (Math.random() * 80 - 40).toFixed(1) + 'px';
+                const opacity = (Math.random() * 0.5 + 0.4).toFixed(2);
+
+                flake.style.width = size + 'px';
+                flake.style.height = size + 'px';
+                flake.style.left = left + '%';
+                flake.style.opacity = opacity;
+                flake.style.setProperty('--drift', drift);
+                flake.style.animationDuration = duration + 's';
+                flake.style.animationDelay = delay + 's';
+
+                frag.appendChild(flake);
+            }
+
+            container.appendChild(frag);
+        })();
+    </script>
+
+</body>
+</html>
