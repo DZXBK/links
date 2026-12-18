@@ -173,6 +173,16 @@
             border: 2px solid var(--btn-border);
             box-shadow: var(--avatar-shadow);
             margin-bottom: 16px;
+            transition: border-color 0.45s ease,
+                        box-shadow 0.55s ease;
+        }
+
+        /* Ховер аватарки — как у кнопок: подсветка без приподнимания */
+        .avatar:hover {
+            border-color: rgba(45, 212, 191, 0.45);
+            box-shadow: 0 8px 24px -8px rgba(45, 212, 191, 0.25),
+                        0 1px 3px rgba(0, 0, 0, 0.16),
+                        0 3px 8px rgba(0, 0, 0, 0.12);
         }
         .username-name {
             font-size: 16px;
